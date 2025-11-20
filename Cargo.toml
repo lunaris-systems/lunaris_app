@@ -1,0 +1,25 @@
+[package]
+name = "lunaris"
+version = "0.1.0"
+edition = "2024"
+description = "The Lunaris Video Editor - A high-performance, node-based non-linear video editor."
+homepage = "https://lunaris.shuntia.net"
+repository = "https://github.com/lunaris-systems/lunaris_app"
+license = "MIT OR Apache-2.0"
+keywords = ["video", "editor", "vfx", "multimedia", "lunaris"]
+categories = ["multimedia::video", "command-line-utilities"]
+readme = "README.md"
+
+[[bin]]
+name = "lunaris"
+path = "src/main.rs"
+
+[dependencies]
+lunaris_runtime = { path = "../../crates/lunaris_runtime", version = "0.1.0", optional = true }
+clap = { version = "4.5", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+[features]
+default = []
+full = ["dep:lunaris_runtime"]
